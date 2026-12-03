@@ -10,6 +10,7 @@ const MATERIALS = [
   { bookId: 'kumon-chinese-001-3A', kind: 'image', subject: '중국어', stage: '3A', range: '1~200장', icon: '🇨🇳', category: 'textbook', label: '3A단계 교재 원본+정답 (전체 200장)' },
   { bookId: 'kumon-chinese-002-2A', kind: 'image', subject: '중국어', stage: '2A', range: '1~200장', icon: '🇨🇳', category: 'textbook', label: '2A단계 교재 원본+정답 (전체 200장)' },
   { bookId: 'kumon-chinese-003-A', kind: 'image', subject: '중국어', stage: 'A', range: '1~200장', icon: '🇨🇳', category: 'textbook', label: 'A단계 교재 원본+정답 (전체 200장)' },
+  { bookId: 'kumon-chinese-004-B', kind: 'image', subject: '중국어', stage: 'B', range: '1~200장', icon: '🇨🇳', category: 'textbook', label: 'B단계 교재 원본+정답 (전체 200장)' },
 ];
 function bookIdOf(material) { return material.bookId || material.file.replace(/\.pdf$/i, ''); }
 function materialByBookId(bookId) { return MATERIALS.find(m => bookIdOf(m) === bookId) || null; }
@@ -33,6 +34,7 @@ function buildStagePageMap(bookId, stage, totalSheets) {
 buildStagePageMap('kumon-chinese-001-3A', '3A', 200);
 buildStagePageMap('kumon-chinese-002-2A', '2A', 200);
 buildStagePageMap('kumon-chinese-003-A', 'A', 200);
+buildStagePageMap('kumon-chinese-004-B', 'B', 200);
 
 // PAGE_MAPS에서 검색 인덱스를 자동 생성 — PAGE_MAPS가 채워지는 순간 검색도 자동으로 살아난다.
 function buildSearchIndex() {
