@@ -7,7 +7,9 @@
 // pdf/kumon-chinese-*.pdf를 인식해서 자료실 목록에 그대로 노출한다.
 const MATERIALS = [
   { file: 'kumon-chinese-D-131-140.pdf', subject: '중국어', stage: 'D', range: 'D131~D140', icon: '🇨🇳', category: 'textbook', label: 'D단계 교재 (D131~D140)', archived: true }, // 초기 샘플(구방식) — 자료실 화면에서 숨김(2026-10-11)
-  { bookId: 'kumon-chinese-001-3A', kind: 'image', subject: '중국어', stage: '3A', range: '1~50장', icon: '🇨🇳', category: 'textbook', label: '3A단계 교재 원본+정답 (1~50장, 진행중)' },
+  { bookId: 'kumon-chinese-001-3A', kind: 'image', subject: '중국어', stage: '3A', range: '1~200장', icon: '🇨🇳', category: 'textbook', label: '3A단계 교재 원본+정답 (전체 200장)' },
+  { bookId: 'kumon-chinese-002-2A', kind: 'image', subject: '중국어', stage: '2A', range: '1~200장', icon: '🇨🇳', category: 'textbook', label: '2A단계 교재 원본+정답 (전체 200장)' },
+  { bookId: 'kumon-chinese-003-A', kind: 'image', subject: '중국어', stage: 'A', range: '1~200장', icon: '🇨🇳', category: 'textbook', label: 'A단계 교재 원본+정답 (전체 200장)' },
 ];
 function bookIdOf(material) { return material.bookId || material.file.replace(/\.pdf$/i, ''); }
 function materialByBookId(bookId) { return MATERIALS.find(m => bookIdOf(m) === bookId) || null; }
@@ -15,20 +17,22 @@ function materialByBookId(bookId) { return MATERIALS.find(m => bookIdOf(m) === b
 // 교재별 페이지 지도(PDF 실제 페이지 번호 → 표시 라벨) — 아직 정리된 게 없음.
 const PAGE_MAPS = {};
 
-(function buildC001Page3AMap() {
-  const TOTAL_SHEETS = 50; // 현재 1~50장까지만 캡처 완료(진행 중) — 추후 51~200 업로드 시 숫자 갱신 필요
+function buildStagePageMap(bookId, stage, totalSheets) {
   const SIDES = ['a', 'b'];
   const entries = [];
   let pdfPage = 0;
-  for (let sheet = 1; sheet <= TOTAL_SHEETS; sheet++) {
+  for (let sheet = 1; sheet <= totalSheets; sheet++) {
     for (const side of SIDES) {
       pdfPage++;
       const label = sheet + side;
-      entries.push({ pdf: pdfPage, label, sub: '3A ' + label, type: 'content' });
+      entries.push({ pdf: pdfPage, label, sub: stage + ' ' + label, type: 'content' });
     }
   }
-  PAGE_MAPS['kumon-chinese-001-3A'] = entries;
-})();
+  PAGE_MAPS[bookId] = entries;
+}
+buildStagePageMap('kumon-chinese-001-3A', '3A', 200);
+buildStagePageMap('kumon-chinese-002-2A', '2A', 200);
+buildStagePageMap('kumon-chinese-003-A', 'A', 200);
 
 // PAGE_MAPS에서 검색 인덱스를 자동 생성 — PAGE_MAPS가 채워지는 순간 검색도 자동으로 살아난다.
 function buildSearchIndex() {
