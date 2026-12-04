@@ -12,6 +12,8 @@ const MATERIALS = [
   { bookId: 'kumon-english-005-4A', kind: 'image', subject: '영어', stage: '4A', range: '1~200장', icon: '🔤', category: 'textbook', label: '4A단계 교재 원본+정답 (전체 200장)' },
   { bookId: 'kumon-english-006-3A', kind: 'image', subject: '영어', stage: '3A', range: '1~200장', icon: '🔤', category: 'textbook', label: '3A단계 교재 원본+정답 (전체 200장)' },
   { bookId: 'kumon-english-007-2A', kind: 'image', subject: '영어', stage: '2A', range: '1~200장', icon: '🔤', category: 'textbook', label: '2A단계 교재 원본+정답 (전체 200장)' },
+  { bookId: 'kumon-english-008-A', kind: 'image', subject: '영어', stage: 'A', range: '1~200장', icon: '🔤', category: 'textbook', label: 'A단계 교재 원본+정답 (전체 200장)' },
+  { bookId: 'kumon-english-009-B', kind: 'image', subject: '영어', stage: 'B', range: '1~200장', icon: '🔤', category: 'textbook', label: 'B단계 교재 원본+정답 (전체 200장)' },
 ];
 function bookIdOf(material) { return material.bookId || material.file.replace(/\.pdf$/i, ''); }
 function materialByBookId(bookId) { return MATERIALS.find(m => bookIdOf(m) === bookId) || null; }
@@ -77,6 +79,36 @@ const PAGE_MAPS = {};
     }
   }
   PAGE_MAPS['kumon-english-007-2A'] = entries;
+})();
+
+(function buildE008PageAMap() {
+  const TOTAL_SHEETS = 200;
+  const SIDES = ['a', 'b'];
+  const entries = [];
+  let pdfPage = 0;
+  for (let sheet = 1; sheet <= TOTAL_SHEETS; sheet++) {
+    for (const side of SIDES) {
+      pdfPage++;
+      const label = sheet + side;
+      entries.push({ pdf: pdfPage, label, sub: 'A ' + label, type: 'content' });
+    }
+  }
+  PAGE_MAPS['kumon-english-008-A'] = entries;
+})();
+
+(function buildE009PageBMap() {
+  const TOTAL_SHEETS = 200;
+  const SIDES = ['a', 'b'];
+  const entries = [];
+  let pdfPage = 0;
+  for (let sheet = 1; sheet <= TOTAL_SHEETS; sheet++) {
+    for (const side of SIDES) {
+      pdfPage++;
+      const label = sheet + side;
+      entries.push({ pdf: pdfPage, label, sub: 'B ' + label, type: 'content' });
+    }
+  }
+  PAGE_MAPS['kumon-english-009-B'] = entries;
 })();
 
 // PAGE_MAPS에서 검색 인덱스를 자동 생성 — PAGE_MAPS가 채워지는 순간 검색도 자동으로 살아난다.
