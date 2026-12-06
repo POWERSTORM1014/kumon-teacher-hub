@@ -20,6 +20,10 @@ const MATERIALS = [
   { bookId: 'kumon-english-013-F', kind: 'image', subject: '영어', stage: 'F', range: '1~200장', icon: '🔤', category: 'textbook', label: 'F단계 교재 원본+정답 (전체 200장)' },
   { bookId: 'kumon-english-014-G', kind: 'image', subject: '영어', stage: 'G', range: '1~200장', icon: '🔤', category: 'textbook', label: 'G단계 교재 원본+정답 (전체 200장)' },
   { bookId: 'kumon-english-015-H', kind: 'image', subject: '영어', stage: 'H', range: '1~200장', icon: '🔤', category: 'textbook', label: 'H단계 교재 원본+정답 (전체 200장)' },
+  { bookId: 'kumon-english-016-I', kind: 'image', subject: '영어', stage: 'I', range: '1~200장', icon: '🔤', category: 'textbook', label: 'I단계 교재 원본+정답 (전체 200장)' },
+  { bookId: 'kumon-english-017-J', kind: 'image', subject: '영어', stage: 'J', range: '1~200장', icon: '🔤', category: 'textbook', label: 'J단계 교재 원본+정답 (전체 200장)' },
+  { bookId: 'kumon-english-018-K', kind: 'image', subject: '영어', stage: 'K', range: '1~200장', icon: '🔤', category: 'textbook', label: 'K단계 교재 원본+정답 (전체 200장)' },
+  { bookId: 'kumon-english-019-L', kind: 'image', subject: '영어', stage: 'L', range: '1~200장', icon: '🔤', category: 'textbook', label: 'L단계 교재 원본+정답 (전체 200장)' },
 ];
 function bookIdOf(material) { return material.bookId || material.file.replace(/\.pdf$/i, ''); }
 function materialByBookId(bookId) { return MATERIALS.find(m => bookIdOf(m) === bookId) || null; }
@@ -205,6 +209,66 @@ const PAGE_MAPS = {};
     }
   }
   PAGE_MAPS['kumon-english-015-H'] = entries;
+})();
+
+(function buildE016PageIMap() {
+  const TOTAL_SHEETS = 200;
+  const SIDES = ['a', 'b'];
+  const entries = [];
+  let pdfPage = 0;
+  for (let sheet = 1; sheet <= TOTAL_SHEETS; sheet++) {
+    for (const side of SIDES) {
+      pdfPage++;
+      const label = sheet + side;
+      entries.push({ pdf: pdfPage, label, sub: 'I ' + label, type: 'content' });
+    }
+  }
+  PAGE_MAPS['kumon-english-016-I'] = entries;
+})();
+
+(function buildE017PageJMap() {
+  const TOTAL_SHEETS = 200;
+  const SIDES = ['a', 'b'];
+  const entries = [];
+  let pdfPage = 0;
+  for (let sheet = 1; sheet <= TOTAL_SHEETS; sheet++) {
+    for (const side of SIDES) {
+      pdfPage++;
+      const label = sheet + side;
+      entries.push({ pdf: pdfPage, label, sub: 'J ' + label, type: 'content' });
+    }
+  }
+  PAGE_MAPS['kumon-english-017-J'] = entries;
+})();
+
+(function buildE018PageKMap() {
+  const TOTAL_SHEETS = 200;
+  const SIDES = ['a', 'b'];
+  const entries = [];
+  let pdfPage = 0;
+  for (let sheet = 1; sheet <= TOTAL_SHEETS; sheet++) {
+    for (const side of SIDES) {
+      pdfPage++;
+      const label = sheet + side;
+      entries.push({ pdf: pdfPage, label, sub: 'K ' + label, type: 'content' });
+    }
+  }
+  PAGE_MAPS['kumon-english-018-K'] = entries;
+})();
+
+(function buildE019PageLMap() {
+  const TOTAL_SHEETS = 200;
+  const SIDES = ['a', 'b'];
+  const entries = [];
+  let pdfPage = 0;
+  for (let sheet = 1; sheet <= TOTAL_SHEETS; sheet++) {
+    for (const side of SIDES) {
+      pdfPage++;
+      const label = sheet + side;
+      entries.push({ pdf: pdfPage, label, sub: 'L ' + label, type: 'content' });
+    }
+  }
+  PAGE_MAPS['kumon-english-019-L'] = entries;
 })();
 
 // PAGE_MAPS에서 검색 인덱스를 자동 생성 — PAGE_MAPS가 채워지는 순간 검색도 자동으로 살아난다.
