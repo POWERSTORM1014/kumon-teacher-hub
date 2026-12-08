@@ -17,6 +17,7 @@ const MATERIALS = [
   { bookId: 'kumon-science-005-C', kind: 'image', subject: '과학', stage: 'C', range: '1~250장', icon: '🔬', category: 'textbook', label: 'C단계 교재 원본+정답 (전체 250장)' },
   { bookId: 'kumon-science-006-D', kind: 'image', subject: '과학', stage: 'D', range: '1~250장', icon: '🔬', category: 'textbook', label: 'D단계 교재 원본+정답 (전체 250장)' },
   { bookId: 'kumon-science-007-E', kind: 'image', subject: '과학', stage: 'E', range: '1~250장', icon: '🔬', category: 'textbook', label: 'E단계 교재 원본+정답 (전체 250장)' },
+  { bookId: 'kumon-science-007-E-v2026', kind: 'image', subject: '과학', stage: 'E', range: '1~250장', icon: '🆕', category: 'textbook', label: 'E단계 교재 원본+정답 (2026년 개정판, 검수 중, 전체 250장)' }, // 2019판과 별개 bookId — handoff/EDITIONS.md 참고, 선생님 승인 전까지 2019판과 병행 노출
   { bookId: 'kumon-science-008-F', kind: 'image', subject: '과학', stage: 'F', range: '1~250장', icon: '🔬', category: 'textbook', label: 'F단계 교재 원본+정답 (전체 250장)' },
   { bookId: 'kumon-science-009-G', kind: 'image', subject: '과학', stage: 'G', range: '1~250장', icon: '🔬', category: 'textbook', label: 'G단계 교재 원본+정답 (전체 250장)' },
   { bookId: 'kumon-science-010-H', kind: 'image', subject: '과학', stage: 'H', range: '1~250장', icon: '🔬', category: 'textbook', label: 'H단계 교재 원본+정답 (전체 250장)' },
@@ -189,6 +190,22 @@ const PAGE_MAPS = {
     }
   }
   PAGE_MAPS['kumon-science-007-E'] = entries;
+})();
+
+// kumon-science-007-E-v2026(과학 E 2026년 개정판, 250장=500면, 1a,1b,2a,2b...250a,250b) — 2019판과 별개 bookId.
+(function buildS007PageE2026Map() {
+  const TOTAL_SHEETS = 250; // 업로드 스크립트 콘솔 출력(2026-12-08) 기준 — 바뀌면 여기만 고칠 것
+  const SIDES = ['a', 'b'];
+  const entries = [];
+  let pdfPage = 0;
+  for (let sheet = 1; sheet <= TOTAL_SHEETS; sheet++) {
+    for (const side of SIDES) {
+      pdfPage++;
+      const label = sheet + side;
+      entries.push({ pdf: pdfPage, label, sub: 'E(2026) ' + label, type: 'content' });
+    }
+  }
+  PAGE_MAPS['kumon-science-007-E-v2026'] = entries;
 })();
 
 // kumon-science-008-F(과학 F, 250장=500면, 1a,1b,2a,2b...250a,250b) — 위와 동일한 방식.
